@@ -1,13 +1,12 @@
 const express = require("express");
 const app = express();
+const loginRoute = require("./routes/login");
 
-// to handle JSON data
 app.use(express.json());
+app.use(express.static("public"));
 
-app.get("/", (req, res) => {
-  res.send("Hello Express!");
-});
+app.use("/api", loginRoute);
 
-app.listen(5000, () => {
-  console.log("Server running at http://localhost:5000");
+app.listen(3000, () => {
+  console.log("Server running on http://localhost:3000");
 });
